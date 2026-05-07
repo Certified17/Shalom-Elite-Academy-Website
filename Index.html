@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shalom Elite Academy - Great Leaders Create Other Great Leaders</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #fff; background: #000; }
+   
+    /* NAV */
+    nav {
+      background: #000;
+      color: #00a8ff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 3px solid #00a8ff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { display: flex; align-items: center; gap: 1rem; }
+    .logo img { width: 60px; height: auto; }
+    .logo-text h2 { color: #00a8ff; margin: 0; font-size: 1.5rem; }
+    .motto { font-size: 0.7rem; color: #00a8ff; font-style: italic; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav a { color: #00a8ff; text-decoration: none; font-weight: bold; }
+    nav a:hover { color: #fff; }
+
+    /* HERO */
+    .hero {
+      background: #0d0d0d;
+      text-align: center;
+      padding: 6rem 1rem;
+      border-bottom: 3px solid #00a8ff;
+    }
+    .hero h1 { font-size: 3rem; color: #00a8ff; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .motto-tag { color: #00a8ff; font-style: italic; margin: 1rem 0; font-size: 1.1rem; }
+    .btn {
+      display: inline-block;
+      background: #00a8ff;
+      color: #000;
+      padding: 14px 30px;
+      text-decoration: none;
+      border-radius: 5px;
+      margin-top: 1.5rem;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: #fff; }
+
+    /* SECTIONS */
+    section { padding: 4rem 5%; }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #00a8ff;
+      margin-bottom: 3rem;
+    }
+    .bg-dark { background: #0d0d0d; }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .about-card {
+      background: #000;
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid #00a8ff;
+      text-align: center;
+    }
+    .about-card h3 { color: #00a8ff; margin-bottom: 1rem; font-size: 1.5rem; }
+
+    /* SUBJECTS */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .subject-item {
+      background: #0d0d0d;
+      padding: 1.2rem;
+      border-radius: 5px;
+      border: 1px solid #00a8ff;
+      text-align: center;
+      font-weight: bold;
+    }
+    .level-header {
+      grid-column: 1 / -1;
+      color: #00a8ff;
+      font-size: 1.3rem;
+      margin: 1.5rem 0 0.5rem 0;
+      text-align: center;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .testimonial {
+      background: #000;
+      padding: 2rem;
+      border-radius: 8px;
+      border-left: 4px solid #00a8ff;
+    }
+    .testimonial p { font-style: italic; margin-bottom: 1rem; }
+    .testimonial .parent { color: #00a8ff; font-weight: bold; text-align: right; }
+
+    /* RESULTS */
+    .results-container {
+      max-width: 900px;
+      margin: auto;
+    }
+    .year-result {
+      background: #0d0d0d;
+      padding: 2rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      border: 1px solid #00a8ff;
+    }
+    .year-result h3 { color: #00a8ff; font-size: 1.8rem; margin-bottom: 1rem; }
+    .result-stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .stat { text-align: center; }
+    .stat .number { font-size: 2.5rem; color: #00a8ff; font-weight: bold; }
+    .stat .label { font-size: 0.9rem; }
+
+    /* ADMISSIONS */
+    .admissions-content {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+    }
+    .list {
+      text-align: left;
+      display: inline-block;
+      margin: 1.5rem 0;
+    }
+    .list li { margin: 0.8rem 0; color: #fff; }
+
+    /* UNIFORM STORE */
+    .price-table {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: #000;
+    }
+    .store-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .store-header h3 {
+      color: #00a8ff;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .store-header p {
+      color: #00a8ff;
+      font-weight: bold;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 15px; text-align: left; border-bottom: 1px solid #00a8ff; }
+    th { background: #00a8ff; color: #000; }
+    .total { background: #0d0d0d; font-weight: bold; font-size: 1.1rem; }
+    .note { text-align: center; margin: 1rem 0; font-style: italic; color: #00a8ff; }
+    .thank-you { text-align: center; margin-top: 1.5rem; color: #00a8ff; font-weight: bold; }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+    .contact-card {
+      background: #000;
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid #00a8ff;
+    }
+    .contact-card h3 { color: #00a8ff; margin-bottom: 1rem; }
+    .contact-card a { color: #00a8ff; text-decoration: none; }
+    .contact-card a:hover { color: #fff; text-decoration: underline; }
+
+    /* SOCIAL LINKS */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      display: inline-block;
+      background: #00a8ff;
+      color: #000;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .social-btn:hover { background: #fff; }
+
+    /* FOOTER */
+    footer {
+      background: #0d0d0d;
+      color: #00a8ff;
+      text-align: center;
+      padding: 2rem;
+      border-top: 3px solid #00a8ff;
+    }
+
+    @media (max-width: 768px) {
+      nav { flex-direction: column; gap: 1rem; }
+      .hero h1 { font-size: 2rem; }
+      nav ul { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <img src="images/logo.png" alt="S.E.A Logo">
+      <div class="logo-text">
+        <h2>Shalom Elite Academy</h2>
+        <p class="motto">Grandi Leader Creano Altri Grandi Leader</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#subjects">Subjects</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href-"#faq">FAQ</a></li>
+      <li><a href="#uniform">Uniform</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <h1>Welcome to Shalom Elite Academy</h1>
+    <p>Excellence in Education | Form 1 - Upper Six | Harare, Zimbabwe</p>
+    <p class="motto-tag">"Great Leaders Create Other Great Leaders"</p>
+    <a href="#admissions" class="btn">Enroll for 2026 Intake</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="bg-dark">
+    <h2 class="section-title">About S.E.A</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>📚 Our Mission</h3>
+        <p>To nurture academic excellence, discipline, and Christian values from Form 1 to Upper Six, developing leaders who create other great leaders.</p>
+      </div>
+      <div class="about-card">
+        <h3>🏆 ZIMSEC Excellence</h3>
+        <p>Qualified educators delivering the full ZIMSEC O-Level and A-Level curriculum with consistent national examination success.</p>
+      </div>
+      <div class="about-card">
+        <h3>⭐ Leadership Focus</h3>
+        <p>We don't just teach subjects - we build character, confidence, and leadership skills for university and beyond.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section id="subjects">
+    <h2 class="section-title">Subjects We Offer</h2>
+    <p style="text-align: center; margin-bottom: 2rem; color: #00a8ff; font-weight: bold;">All ZIMSEC subjects are taught from Form 1 to Upper Six</p>
+    <div class="subjects-grid">
+      <div class="level-header">O-LEVEL SUBJECTS (Form 1 - 4)</div>
+      <div class="subject-item">Mathematics</div>
+      <div class="subject-item">English Language</div>
+      <div class="subject-item">Combined Science</div>
+      <div class="subject-item">Physics</div>
+      <div class="subject-item">Chemistry</div>
+      <div class="subject-item">Biology</div>
+      <div class="subject-item">Geography</div>
+      <div class="subject-item">History</div>
+      <div class="subject-item">Commerce</div>
+      <div class="subject-item">Accounting</div>
+      <div class="subject-item">Computer Science</div>
+      <div class="subject-item">Shona</div>
+      <div class="subject-item">Heritage Studies</div>
+      <div class="subject-item">Guidance And Counselling</div>
+      <div class="subject-item">Business Studies</div>
+      <div class="subject-item">Pure Mathematics</div>
+      <div class="subject-item">Technicals And Practicals</div>
+      
+     
+      <div class="level-header">A-LEVEL SUBJECTS (Lower & Upper Six)</div>
+      <div class="subject-item">Pure Mathematics</div>
+      <div class="subject-item">Statistics</div>
+      <div class="subject-item">Physics</div>
+      <div class="subject-item">Chemistry</div>
+      <div class="subject-item">Biology</div>
+      <div class="subject-item">Geography</div>
+      <div class="subject-item">History</div>
+      <div class="subject-item">Business Studies</div>
+      <div class="subject-item">Accounting</div>
+      <div class="subject-item">Economics</div>
+      <div class="subject-item">Computer Science</div>
+      <div class="subject-item">Literature in English</div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="bg-dark">
+    <h2 class="section-title">O-Level & A-Level Results</h2>
+    <div class="results-container">
+      <div class="year-result">
+        <h3>2024 Examination Results</h3>
+        <div class="result-stats">
+          <div class="stat">
+            <div class="number">94%</div>
+            <div class="label">O-Level Pass Rate</div>
+          </div>
+          <div class="stat">
+            <div class="number">88%</div>
+            <div class="label">A-Level Pass Rate</div>
+          </div>
+          <div class="stat">
+            <div class="number">31</div>
+            <div class="label">O-Level A Grades</div>
+          </div>
+          <div class="stat">
+            <div class="number">19</div>
+            <div class="label">A-Level A Grades</div>
+          </div>
+        </div>
+      </div>
+      <div class="year-result">
+        <h3>2023 Examination Results</h3>
+        <div class="result-stats">
+          <div class="stat">
+            <div class="number">91%</div>
+            <div class="label">O-Level Pass Rate</div>
+          </div>
+          <div class="stat">
+            <div class="number">85%</div>
+            <div class="label">A-Level Pass Rate</div>
+          </div>
+          <div class="stat">
+            <div class="number">28</div>
+            <div class="label">O-Level A Grades</div>
+          </div>
+          <div class="stat">
+            <div class="number">16</div>
+            <div class="label">A-Level A Grades</div>
+          </div>
+        </div>
+      </div>
+      <div class="year-result">
+        <h3>2022 Examination Results</h3>
+        <div class="result-stats">
+          <div class="stat">
+            <div class="number">89%</div>
+            <div class="label">O-Level Pass Rate</div>
+          </div>
+          <div class="stat">
+            <div class="number">82%</div>
+            <div class="label">A-Level Pass Rate</div>
+          </div>
+          <div class="stat">
+            <div class="number">24</div>
+            <div class="label">O-Level A Grades</div>
+          </div>
+          <div class="stat">
+            <div class="number">14</div>
+            <div class="label">A-Level A Grades</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <h2 class="section-title">What Parents Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <p>"My son's grades improved dramatically since joining S.E.A. The teachers really care about each child's progress."</p>
+        <div class="parent">— Mrs. Chikwanha, Form 2 Parent</div>
+      </div>
+      <div class="testimonial">
+        <p>"The discipline and Christian values at Shalom Elite Academy have shaped my daughter into a confident young leader."</p>
+        <div class="parent">— Mr. Moyo, Lower Six Parent</div>
+      </div>
+      <div class="testimonial">
+        <p>"Best decision we made. Small class sizes mean my child gets individual attention. Results speak for themselves."</p>
+        <div class="parent">— Mrs. Dube, Upper Six Parent</div>
+      </div>
+      <div class="testimonial">
+        <p>"Affordable fees but excellent quality. The uniform store on campus makes life so much easier for us parents."</p>
+        <div class="parent">— Mr. Ncube, Form 1 Parent</div>
+      </div>
+      <div class="testimonial">
+        <p>"My twins both passed with 8 subjects at O-Level and are now doing well in A-Level. S.E.A prepared them perfectly."</p>
+        <div class="parent">— Mrs. Sibanda, Upper Six Parent</div>
+      </div>
+      <div class="testimonial">
+        <p>"We love the communication from the school. I always know how my son is performing academically and behaviorally."</p>
+        <div class="parent">— Mr. Banda, Form 3 Parent</div>
+      </div>
+      <div class="testimonial">
+        <p>"The motto is real here - they are truly creating leaders. My shy daughter is now a prefect in Lower Six."</p>
+        <div class="parent">— Mrs. Mutasa, Lower Six Parent</div>
+      </div>
+      <div class="testimonial">
+        <p>"Safe environment, quality teaching, strong values. Shalom Elite Academy delivers from Form 1 right through A-Level."</p>
+        <div class="parent">— Mr. Gumbo, Form 1 Parent</div>
+      </div>
+      <div class="testimonial">
+        <p>"From struggling student to university material in 3 years. The extra lessons and support at S.E.A made all the difference."</p>
+        <div class="parent">— Mrs. Maphosa, Upper Six Parent</div>
+      </div>
+      <div class="testimonial">
+        <p>"Professional staff, clean facilities, and our children are happy. That's what matters most to us as parents."</p>
+        <div class="parent">— Mr. & Mrs. Tshuma, Form 4 Parents</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSIONS -->
+  <section id="admissions" class="bg-dark">
+    <h2 class="section-title">2026 Admissions Open</h2>
+    <div class="admissions-content">
+      <h3 style="color: #00a8ff; margin-bottom: 1rem;">Form 1 - Upper Six Applications Welcome</h3>
+      <p>Join the Shalom Elite Academy family and become part of a legacy of excellence.</p>
+      <ul class="list">
+        <li>✅ Grade 7 Results Slip / Previous School Report</li>
+        <li>✅ Birth Certificate Copy</li>
+        <li>✅ 2 Passport Photos</li>
+        <li>✅ Transfer Letter if applicable</li>
+      </ul>
+      <p>Contact our admissions office for 2026 fees structure and enrollment dates.</p>
+      <a href="#contact" class="btn">Contact Admissions Office</a>
+    </div>
+  </section>
+
+  <!-- UNIFORM STORE -->
+  <section id="uniform">
+    <h2 class="section-title">SHALOM ELITE ACADEMY MERCHANDISE STORE</h2>
+    <div class="store-header">
+      <p>Uniform Is For Form 1 to Upper Six</p>
+    </div>
+    <div class="price-table">
+      <table>
+        <tr><th>Item</th><th>Price USD</th></tr>
+        <tr><td>Track suit</td><td>$25.00</td></tr>
+        <tr><td>Skirt</td><td>$7.00</td></tr>
+        <tr><td>Shirt</td><td>$7.00</td></tr>
+        <tr><td>Tie</td><td>$2.00</td></tr>
+        <tr><td>T-shirt</td><td>$6.00</td></tr>
+        <tr><td>Jersey</td><td>$15.00</td></tr>
+        <tr><td>Anorak</td><td>$23.00</td></tr>
+        <tr><td>Blazer</td><td>$20.00</td></tr>
+        <tr class="total"><td><strong>Total</strong></td><td><strong>$103.00</strong></td></tr>
+      </table>
+      <p class="note">All items available at the School Office. Payment via Cash / EcoCash accepted.</p>
+      <p class="thank-you">Thank you</p>
+    </div>
+  </section>
+
+<form action="mailto:shalomeliteacademy17@gmail.com" method="post">
+  <input type="text" placeholder="Student Name" required>
+  <input type="text" placeholder="Parent Phone" required>
+  <select><option>Form 1</option><option>Lower Six</option></select>
+  <button type="submit" class="btn">Submit Application</button>
+</form>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+  <div class="grid-2">
+   
+    <div class="faq-item">
+      <h3>Do you offer boarding facilities?</h3>
+      <p>Currently S.E.A is a day school only for 2026. Boarding facilities are planned for 2027 intake. We have safe transport routes covering most of Harare.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What are your class sizes?</h3>
+      <p>Maximum 25 students per class from Form 1 to Upper Six. This ensures every student gets individual attention from teachers.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Do you provide school transport?</h3>
+      <p>No not yet. But you can expect arrangements to be made in the coming months.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What are your school hours?</h3>
+      <p>Lessons run 7:30 AM - 3:30 PM Monday to Friday. Free extra lessons available 3:30-4:30 PM for students who need additional support.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can my child join mid-year?</h3>
+      <p>Yes, subject to space availability and entrance assessment. We accept transfers for all levels Form 1 to Upper Six. Contact admissions office.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Do you offer scholarships?</h3>
+      <p>Merit scholarships available for students with 5+ A's at Grade 7 or O-Level. Partial bursaries for exceptional A-Level students. Apply through admissions.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What curriculum do you follow?</h3>
+      <p>We follow the full ZIMSEC curriculum for both O-Level (Form 1-4) and A-Level (Lower & Upper Six). All subjects are examined by ZIMSEC.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Do you offer extra lessons?</h3>
+      <p>Yes, free extra lessons run 3:30-4:30 PM daily. We also offer Saturday revision classes before exams at no extra cost.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What sports and clubs do you offer?</h3>
+      <p>Soccer, basketball, volleyball, netball, athletics, chess, debate club, scripture union, and science club. We compete in district,provincial,national and even international tournaments.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I pay school fees?</h3>
+      <p>Fees payable via Cash, EcoCash, Bank Transfer, or ZIPIT. 3-month payment plans available. Speak to our bursar for arrangements.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What is the entrance requirement for Lower Six?</h3>
+      <p>Minimum 5 O-Level passes including English and Maths. For Science subjects, C or better in Combined Science. For Commercials, C or better in Maths.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is the school Christian-based?</h3>
+      <p>Yes, we are a Christian school. We have morning devotion, Bible Knowledge is offered, and Christian values guide our discipline. All faiths welcome.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Do you help with university applications?</h3>
+      <p>Yes. Our Upper Six students get full career guidance and assistance applying to UZ, NUST, MSU, and international universities. 100% of 2025 graduates got offers.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What if my child is struggling academically?</h3>
+      <p>We identify struggling students early. Free remedial lessons, one-on-one teacher support, and regular parent meetings ensure no child is left behind.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I visit the school before enrolling?</h3>
+      <p>Absolutely. Book a school tour Monday-Friday 9AM-3PM. Call/WhatsApp us to schedule. Meet teachers, see classrooms, labs, and library.</p>
+    </div>
+
+  </div>
+</section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-dark">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>📍 Visit Us</h3>
+        <p>9842 Kuwadzana Phase 3<br>Harare, Zimbabwe</p>
+      </div>
+      <div class="contact-card">
+        <h3>📞 Call / WhatsApp</h3>
+        <p>+263 78 113 7066 / +263 77 640 0718 <br>Mon-Fri: 8AM - 4PM</p>
+      </div>
+      <div class="contact-card">
+        <h3>📧 Email</h3>
+        <p><a href="mailto:shalomeliteacademy17@gmail.com">shalomeliteacademy17@gmail.com</a></p>
+      </div>
+    </div>
+
+   <a href="https://wa.me/263776400718?text=Hi%20Shalom%20Elite%20Academy" class="whatsapp-float" target="_blank">💬 Chat on WhatsApp</a>
+
+    <div class="social-links">
+      <a href="https://www.facebook.com/profile.php?id=61582573538639" target="_blank" class="social-btn">Facebook</a>
+      <a href="https://www.instagram.com/shalom_elite_academy17" target="_blank" class="social-btn">Instagram</a>
+      <a href="mailto:shalomeliteacademy17@gmail.com" class="social-btn">Email Us</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Shalom Elite Academy | "Grandi Leader Creano Altri Grandi Leader"</p>
+    <p>Great Leaders Create Other Great Leaders</p>
+    <p style="margin-top: 1rem;">
+      <a href="https://www.facebook.com/profile.php?id=61582573538639" target="_blank" style="color: #00a8ff; margin: 0 10px;">Facebook</a> |
+      <a href="https://www.instagram.com/shalom_elite_academy17" target="_blank" style="color: #00a8ff; margin: 0 10px;">Instagram</a> |
+      <a href="mailto:shalomeliteacademy17@gmail.com" style="color: #00a8ff; margin: 0 10px;">Gmail</a>
+    </p>
+  </footer>
+</body>
+</html>
